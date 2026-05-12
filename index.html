@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VDC Young Founders Portal</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="portal-corner">
+      <button class="brand-button" data-view-jump="dashboard" aria-label="Open dashboard">
+        <img src="Gitam_logo.png" alt="GITAM University" />
+        <span>VDC Young Founders</span>
+      </button>
+      <div class="nav-actions" style="align-items: center;">
+        <button class="text-button" id="resetDemo" type="button">Reset demo</button>
+        <button class="profile-chip" data-view-jump="profile" aria-label="Open profile">
+          <span class="profile-photo">YF</span>
+          <span>Profile</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="global-progress" id="globalProgressContainer" aria-label="Course Progress">
+      <div class="global-progress-bar" id="globalProgressBar"></div>
+      <div class="global-progress-nodes" id="globalProgressNodes"></div>
+    </div>
+
+    <main class="page-shell">
+      <section class="view active dashboard-view" id="dashboardView" data-title="Young Founders Portal">
+        <div class="dashboard-hero">
+          <div class="hero-brand">
+            <img src="Venture_logo.png" alt="Venture Development Centre" />
+            <span>Venture Development Centre</span>
+          </div>
+          <h1>Your founder portal.</h1>
+          <p>One linear journey from mindset practice to venture building, with journal, notes, and mentor support close by.</p>
+        </div>
+
+        <div class="dashboard-sections launch-grid">
+          <div class="main-section-row">
+          <article class="launch-card journey-launch" data-view-jump="mindset">
+            <div>
+              <p class="eyebrow">Step one</p>
+              <h2>Mindset Quest</h2>
+              <p>Start here. Complete the mindset modules to unlock the venture journey.</p>
+            </div>
+            <button class="launch-button" data-view-jump="mindset">Open mindset</button>
+          </article>
+
+          <article class="launch-card venture-launch locked-launch" id="ventureLaunchCard">
+            <div>
+              <p class="eyebrow">Step two</p>
+              <h2>Venture Trail</h2>
+              <p id="ventureCardText">Locked until Mindset Quest is complete.</p>
+            </div>
+            <button class="launch-button dark" id="ventureLaunchButton" disabled>Locked</button>
+          </article>
+          </div>
+
+          <article class="launch-card journal-launch journal-small" data-view-jump="journal">
+            <div>
+              <p class="eyebrow">Daily workspace</p>
+              <h2>Journal</h2>
+              <p>Write founder updates, save quick notes, and add scribbles.</p>
+            </div>
+            <button class="launch-button" data-view-jump="journal">Open journal</button>
+          </article>
+        </div>
+      </section>
+
+      <section class="view flow-view" id="ventureView" data-title="Venture Trail">
+        <div class="flow-header">
+          <button class="back-link icon-back" data-view-jump="dashboard" aria-label="Back to dashboard">←</button>
+          <p class="eyebrow">Startup journey</p>
+          <h1 id="ventureTitle">Venture Trail</h1>
+          <p id="ventureSubtitle">A fresh founder workspace unlocked after Mindset Quest.</p>
+        </div>
+        <div id="ventureSurveyMount" class="survey-stage"></div>
+        <div id="ventureJourneyMount" class="learning-layout hidden">
+          <aside class="timeline-panel" id="ventureTimeline"></aside>
+          <div class="flow-card" id="ventureWorkspace"></div>
+        </div>
+      </section>
+
+      <section class="view flow-view" id="mindsetView" data-title="Founder Journey">
+        <div class="flow-header">
+          <button class="back-link icon-back" data-view-jump="dashboard" aria-label="Back to dashboard">←</button>
+          <p class="eyebrow">Complete path</p>
+          <h1>Founder Journey</h1>
+          <p>Complete the mindset path first. Venture Trail unlocks automatically when the mindset modules are done.</p>
+        </div>
+        <div class="learning-layout">
+          <aside class="timeline-panel" id="moduleTimeline"></aside>
+          <div class="flow-card" id="moduleWorkspace"></div>
+        </div>
+      </section>
+
+      <section class="view clean-view" id="journalView" data-title="Founder Journal">
+        <div class="flow-header">
+          <button class="back-link icon-back" data-view-jump="dashboard" aria-label="Back to dashboard">←</button>
+          <p class="eyebrow">Daily startup memory</p>
+          <h1>Founder Journal</h1>
+        </div>
+        <form id="journalForm" class="journal-form">
+          <input name="title" required placeholder="Entry title" />
+          <textarea name="body" required placeholder="What did you test, learn, or decide today?"></textarea>
+          <button class="primary-button" type="submit">Add entry</button>
+        </form>
+        <div class="journal-tools">
+          <article class="profile-panel">
+            <h3>Saved quick notes</h3>
+            <div id="savedNotesList" class="saved-notes"></div>
+          </article>
+          <article class="profile-panel">
+            <h3>Scribble pad</h3>
+            <canvas id="scribbleCanvas" width="720" height="260"></canvas>
+            <div class="tool-row">
+              <button class="secondary-button" id="clearScribble" type="button">Clear</button>
+              <button class="primary-button" id="saveScribble" type="button">Save scribble</button>
+            </div>
+            <div id="scribbleList" class="scribble-list"></div>
+          </article>
+        </div>
+        <div class="journal-list" id="journalList"></div>
+      </section>
+
+      <section class="view clean-view" id="profileView" data-title="Founder Profile">
+        <div class="flow-header">
+          <button class="back-link icon-back" data-view-jump="dashboard" aria-label="Back to dashboard">←</button>
+          <p class="eyebrow">Student profile</p>
+          <h1>Profile Snapshot</h1>
+        </div>
+        <div class="profile-grid">
+          <article class="profile-hero">
+            <span class="avatar">YF</span>
+            <h2 id="profileName">Young Founder</h2>
+            <p id="profileMeta">GITAM student founder</p>
+          </article>
+          <article class="profile-panel">
+            <h3>Founder details</h3>
+            <dl id="founderDetails"></dl>
+          </article>
+          <article class="profile-panel wide-panel">
+            <h3>Learning and journey analysis</h3>
+            <div class="analysis-grid">
+              <div><strong id="profileMindset">0</strong><span>mindset modules</span></div>
+              <div><strong id="profileStages">0</strong><span>venture stages</span></div>
+              <div><strong id="profileEntries">0</strong><span>journal entries</span></div>
+            </div>
+            <div id="surveyDetails" class="survey-details"></div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <div class="notes-drawer" id="notesDrawer" aria-hidden="true">
+      <div class="notes-header">
+        <strong>Quick Notes</strong>
+        <button id="closeNotes" aria-label="Close notes">x</button>
+      </div>
+      <textarea id="globalNotes" placeholder="Keep thoughts from any page here..."></textarea>
+      <button class="save-note-button" id="saveNote" type="button">Save to journal</button>
+    </div>
+
+    <button class="float-action notes-float" id="openNotes" aria-label="Open notes">Notes</button>
+    <button class="float-action mentor-float" id="openMentor" aria-label="Ask mentor">Ask Mentor</button>
+
+    <div class="mentor-pop" id="mentorPop" aria-hidden="true">
+      <div class="notes-header">
+        <strong>Ask Mentor</strong>
+        <button id="closeMentor" aria-label="Close mentor chat">x</button>
+      </div>
+      <div id="mentorGrid"></div>
+      <textarea placeholder="Prototype mentor question..."></textarea>
+      <button class="save-note-button" type="button">Send draft</button>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
